@@ -3,29 +3,26 @@
 
 #include <string>
 
-using namespace std;
-
-class User
-{
+class User {
 protected:
     int userId;
-    string username;
-    string password;
-    string email;
-    string phone;
+    std::string username;
+    std::string password;
+    std::string email;
+    std::string phone;
 
 public:
     User();
-    User(int id, string uname, string pwd, string em, string ph);
+    User(int id, const std::string& uname, const std::string& pwd, const std::string& em, const std::string& ph);
     virtual ~User();
 
     int getUserId() const;
-    string getUsername() const;
-    string getEmail() const;
-    string getPhone() const;
-    
-    bool validatePassword(string pwd) const;
-    
+    std::string getUsername() const;
+    std::string getEmail() const;
+    std::string getPhone() const;
+
+    bool validatePassword(const std::string& pwd) const;
+
     virtual void displayMenu() = 0;
 };
 

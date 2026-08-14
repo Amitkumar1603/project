@@ -1,0 +1,3 @@
+*.o
+food_delivery_system
+data/system.log
