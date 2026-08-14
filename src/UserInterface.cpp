@@ -220,6 +220,7 @@ void UserInterface::customerDashboard(Customer& customer) {
 }
 
 void UserInterface::viewRestaurants(Customer& customer) const {
+    (void)customer;
     const auto& restaurants = system.getRestaurants();
 
     std::cout << "\n";
@@ -239,6 +240,7 @@ void UserInterface::viewRestaurants(Customer& customer) const {
 }
 
 void UserInterface::viewMenu(Customer& customer) const {
+    (void)customer;
     const auto& restaurants = system.getRestaurants();
 
     if (restaurants.empty()) {
@@ -260,13 +262,14 @@ void UserInterface::viewMenu(Customer& customer) const {
     std::cin >> choice;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-    if (choice < 1 || choice > restaurants.size()) {
+    if (choice < 1 ||
+        static_cast<std::size_t>(choice) > restaurants.size()) {
         std::cout << "\n✗ Invalid choice!\n";
         return;
     }
 
-    const auto& menu = restaurants[choice - 1].getMenu();
-    std::cout << "\n" << restaurants[choice - 1].getRestaurantName() << " Menu:\n";
+    const auto& menu = restaurants[static_cast<std::size_t>(choice - 1)].getMenu();
+    std::cout << "\n" << restaurants[static_cast<std::size_t>(choice - 1)].getRestaurantName() << " Menu:\n";
     displaySeparator(50);
 
     if (menu.empty()) {
@@ -281,6 +284,7 @@ void UserInterface::viewMenu(Customer& customer) const {
 }
 
 void UserInterface::searchFood(Customer& customer) const {
+    (void)customer;
     std::cout << "\nEnter food name to search: ";
     std::string keyword;
     std::getline(std::cin, keyword);
@@ -323,12 +327,13 @@ void UserInterface::addItemToCart(Customer& customer) const {
     std::cin >> restChoice;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-    if (restChoice < 1 || restChoice > restaurants.size()) {
+    if (restChoice < 1 ||
+        static_cast<std::size_t>(restChoice) > restaurants.size()) {
         std::cout << "\n✗ Invalid choice!\n";
         return;
     }
 
-    const auto& menu = restaurants[restChoice - 1].getMenu();
+    const auto& menu = restaurants[static_cast<std::size_t>(restChoice - 1)].getMenu();
     if (menu.empty()) {
         std::cout << "\nNo items available.\n";
         return;
@@ -348,7 +353,7 @@ void UserInterface::addItemToCart(Customer& customer) const {
     std::cin >> quantity;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-    const MenuItem* item = restaurants[restChoice - 1].findItem(itemId);
+    const MenuItem* item = restaurants[static_cast<std::size_t>(restChoice - 1)].findItem(itemId);
     if (item) {
         customer.getCart().addItem(*item, quantity);
         std::cout << "\n✓ Item added to cart!\n";
@@ -902,6 +907,7 @@ void UserInterface::adminDashboard(Admin& admin) {
 }
 
 void UserInterface::addRestaurant(Admin& admin) {
+    (void)admin;
     std::cout << "\n";
     displayHeader("ADD RESTAURANT");
 
@@ -927,6 +933,7 @@ void UserInterface::addRestaurant(Admin& admin) {
 }
 
 void UserInterface::removeRestaurant(Admin& admin) {
+    (void)admin;
     const auto& restaurants = system.getRestaurants();
 
     if (restaurants.empty()) {
@@ -948,20 +955,22 @@ void UserInterface::removeRestaurant(Admin& admin) {
     std::cin >> choice;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-    if (choice < 1 || choice > restaurants.size()) {
+    if (choice < 1 ||
+        static_cast<std::size_t>(choice) > restaurants.size()) {
         std::cout << "\n✗ Invalid choice!\n";
         return;
     }
 
-    if (system.adminRemoveRestaurant(restaurants[choice - 1].getUserId())) {
+    if (system.adminRemoveRestaurant(restaurants[static_cast<std::size_t>(choice - 1)].getUserId())) {
         std::cout << "\n✓ Restaurant removed!\n";
-        Logger::getInstance().log("Restaurant removed: " + std::to_string(restaurants[choice - 1].getUserId()));
+        Logger::getInstance().log("Restaurant removed: " + std::to_string(restaurants[static_cast<std::size_t>(choice - 1)].getUserId()));
     } else {
         std::cout << "\n✗ Could not remove restaurant!\n";
     }
 }
 
 void UserInterface::addDeliveryPartner(Admin& admin) {
+    (void)admin;
     std::cout << "\n";
     displayHeader("ADD DELIVERY PARTNER");
 
